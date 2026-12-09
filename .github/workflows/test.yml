@@ -14,6 +14,12 @@ jobs:
     steps:
     - uses: actions/checkout@v3
 
+    # ubuntu-latest's system Python (3.14) is newer than our pinned
+    # dependencies support, so pin the interpreter explicitly.
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
     - name: Install dependencies
       run: pip install -r requirements.txt
 
