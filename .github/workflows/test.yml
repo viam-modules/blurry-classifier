@@ -14,6 +14,11 @@ jobs:
     steps:
     - uses: actions/checkout@v3
 
+    # numpy, pillow and pyinstaller are pinned to releases that predate Python 3.14.
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.12"
+
     - name: Install dependencies
       run: pip install -r requirements.txt
 
